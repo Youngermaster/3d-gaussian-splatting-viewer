@@ -63,7 +63,7 @@ export default function SplatViewer({ url, onProgress }: Props) {
       alpha: true,
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(0xffffff, 1);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
@@ -231,24 +231,13 @@ export default function SplatViewer({ url, onProgress }: Props) {
         aria-label="3D model viewer"
       />
       <div className="hud">
-        <span className="chip">
-          <kbd>drag</kbd> orbit
-        </span>
-        <span className="chip">
-          <kbd>scroll</kbd> zoom
-        </span>
-        <span className="chip">
+        <span>Drag to orbit</span>
+        <span className="sep">·</span>
+        <span>
           <kbd>W</kbd>
           <kbd>A</kbd>
           <kbd>S</kbd>
-          <kbd>D</kbd> move
-        </span>
-        <span className="chip">
-          <kbd>Q</kbd>
-          <kbd>E</kbd> down/up
-        </span>
-        <span className="chip">
-          <kbd>shift</kbd> sprint
+          <kbd>D</kbd> to walk
         </span>
       </div>
       {!ready && !error && (
